@@ -1,0 +1,54 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#s10-label { position: absolute; left: 130px; top: 130px; }
+#s10-a, #s10-b { position: absolute; left: 130px; font-size: 104px; }
+#s10-a { top: 190px; } #s10-b { top: 340px; }
+#s10-a span, #s10-b span { color: #3D36C9; }
+#s10-lim { position: absolute; left: 130px; right: 130px; top: 610px; border-top: 1px solid #1B1A1F; display: grid; grid-template-columns: 560px 1fr; gap: 40px; padding-top: 34px; }
+#s10-lim b { font-family: "Newsreader", serif; font-weight: 500; font-size: 46px; line-height: 1.15; }
+#s10-lim p { font-size: 32px; color: #36343B; line-height: 1.4; }
+</style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-start="0" data-duration="19.83">
+
+    <span class="label" id="s10-label">Why QIE</span>
+    <div class="serif" id="s10-a">A transaction: <span>$0.000004.</span></div>
+    <div class="serif" id="s10-b">The whole layer: <span>0.0042 QIE.</span></div>
+    <div id="s10-lim"><b>What Tripwire won't do</b><p>Catch a thief who never touches the bait. The 24-hour wait on big withdrawals is what protects you then.</p></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 19.83;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    show("#s10-label", 0.2); inn("#s10-a", 0.3); inn("#s10-b", 3.97);
+    inn("#s10-lim", 9.91);
+
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

@@ -1,0 +1,13 @@
+[
+  { "id": "s01", "text": "You push a commit. There's a private key in it. Under a hundred seconds later, a bot has emptied the wallet. And you'll never find out where it leaked." },
+  { "id": "s02", "text": "Tripwire is the theft-alarm layer for QIE. You hide fake keys where real keys leak. The moment anyone uses one, your funds lock in the same transaction, and the thief goes on a blocklist every app on QIE can check." },
+  { "id": "s03", "text": "This isn't rare. Bots watch GitHub, npm and paste sites around the clock, and they're faster than you. Cloud keys have tripwires. Crypto keys had none. And now AI agents hold keys too, in dot-env files on servers, exactly where the bots look." },
+  { "id": "s04", "text": "Scammers trap greedy people with fake free-money wallets. We flipped the trick. Our fake key looks like a wallet with five hundred dollars in it, but that money can never move. A bot grabbing it is your alarm, while your real key is still safe." },
+  { "id": "s05", "text": "Setting it up takes four commands. Create a vault. Make fake keys, each one labelled with where you'll hide it. Set the trap with your offline backup key. Done. Or do it in the browser, with no code at all." },
+  { "id": "s06", "text": "Now the theft. This is a real transaction on QIE testnet. A stolen fake key tries to take the five hundred. It gets nothing. In that same transaction, the owner's vault locks, and the lock says exactly where they leaked: github, demo-repo, dot-env. A second bot went for the key's gas instead. The watcher caught it seven point seven seconds later." },
+  { "id": "s07", "text": "And the thief doesn't just fail once. Their address lands on a public blocklist. Any wallet, contract or AI agent on QIE can refuse them with one call. One catch protects everyone." },
+  { "id": "s08", "text": "What if they have your real key too? Big withdrawals wait twenty-four hours, and only your offline backup key can change the rules. Banks have put time locks on vault doors for a hundred years. Same idea." },
+  { "id": "s09", "text": "Then we robbed ourselves fifty times. Normal wallets lost four hundred QIE. Tripwire lost thirteen and a half. Every attack that touched the bait was caught, and not one innocent address was blocklisted. Seventy-two tests, all public." },
+  { "id": "s10", "text": "It only works this well on QIE. Planting bait costs four millionths of a dollar, and the whole layer deploys for under a cent. And we'll be straight with you: a thief who never touches the bait won't trip it. That's what the twenty-four-hour wait is for." },
+  { "id": "s11", "text": "Tripwire. Leave a key. Catch the thief." }
+]

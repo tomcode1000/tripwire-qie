@@ -1,0 +1,68 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#s09-label { position: absolute; left: 130px; top: 110px; }
+#s09-h { position: absolute; left: 130px; top: 160px; font-size: 96px; }
+#s09-big { position: absolute; left: 130px; right: 130px; top: 360px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #1B1A1F; }
+#s09-big > div { padding: 30px 40px 0 0; }
+#s09-big > div + div { padding-left: 40px; border-left: 1px solid #E2E0D9; }
+#s09-big b { display: block; font-family: "Newsreader", serif; font-weight: 500; font-size: 230px; letter-spacing: -0.04em; line-height: .95; }
+#s09-big p { font-size: 32px; color: #36343B; margin-top: 10px; }
+#s09-small { position: absolute; left: 130px; right: 130px; bottom: 110px; display: flex; gap: 80px; font-size: 32px; }
+#s09-small b { font-family: "Newsreader", serif; font-weight: 500; font-size: 64px; margin-right: 14px; }
+</style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080" data-start="0" data-duration="16.16">
+
+    <span class="label" id="s09-label">Proof</span>
+    <div class="serif" id="s09-h">We robbed ourselves <em>50 times.</em></div>
+    <div id="s09-big">
+      <div id="s09-a"><b class="red" id="s09-an">0</b><p>QIE stolen from normal wallets</p></div>
+      <div id="s09-b"><b class="green" id="s09-bn">0</b><p>QIE stolen with Tripwire</p></div>
+    </div>
+    <div id="s09-small">
+      <div id="s09-s1"><b>39/39</b>attacks on the bait caught</div>
+      <div id="s09-s2"><b>0</b>innocents blocklisted</div>
+      <div id="s09-s3"><b>72</b>tests, all public</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 16.16;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    show("#s09-label", 0.2); inn("#s09-h", 0.3);
+    const a = { v: 0 }, b = { v: 0 };
+    inn("#s09-a", 2.91);
+    tl.fromTo(a, { v: 0 }, { v: 400, duration: 1.1, ease: "expo.out", onUpdate: () => { document.querySelector("#s09-an").textContent = Math.round(a.v); } }, 2.91);
+    inn("#s09-b", 5.33);
+    tl.fromTo(b, { v: 0 }, { v: 13.5, duration: 1.1, ease: "expo.out", onUpdate: () => { document.querySelector("#s09-bn").textContent = b.v.toFixed(1); } }, 5.33);
+    ["#s09-s1","#s09-s2","#s09-s3"].forEach((s, i) => inn(s, 8.08 + i * 2.1));
+
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

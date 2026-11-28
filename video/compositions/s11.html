@@ -1,0 +1,55 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#root { background: #0F0E12; color: #EFEDF3; }
+#s11-wrap { position: absolute; inset: 0; }
+#s11-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+#s11-fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,14,18,.95) 0%, rgba(15,14,18,.75) 38%, rgba(15,14,18,0) 70%); }
+#s11-t { position: absolute; left: 130px; top: 300px; font-size: 150px; color: #EFEDF3; }
+#s11-links { position: absolute; left: 136px; bottom: 140px; font: 500 28px/1.9 "JetBrains Mono"; color: #A29FAB; }
+#s11-links b { color: #EFEDF3; font-weight: 500; }
+</style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-start="0" data-duration="6.2">
+
+    <div id="s11-wrap"><img id="s11-img" src="assets/img/hero-dark.jpg" alt=""></div>
+    <div id="s11-fade"></div>
+    <div class="serif" id="s11-t">Leave a key.<br><em>Catch the thief.</em></div>
+    <div id="s11-links"><div id="s11-1"><b>tripwire.54-255-109-186.sslip.io</b></div><div id="s11-2">npx github:tomcode1000/tripwire-qie</div><div id="s11-3">github.com/tomcode1000/tripwire-qie</div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 6.2;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    tl.fromTo("#s11-wrap", { scale: 1.06 }, { scale: 1.0, duration: D, ease: "power2.out" }, 0);
+    tl.fromTo("#s11-t", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.4);
+    ["#s11-1","#s11-2","#s11-3"].forEach((s, i) => inn(s, 1.6 + i * 0.25));
+
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

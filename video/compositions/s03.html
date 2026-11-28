@@ -1,0 +1,73 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#s03-label { position: absolute; left: 130px; top: 110px; }
+#s03-h { position: absolute; left: 130px; top: 160px; font-size: 96px; }
+#s03-figs { position: absolute; left: 130px; right: 130px; top: 420px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #1B1A1F; }
+.s03-f { padding: 34px 30px 0 0; }
+.s03-f + .s03-f { padding-left: 30px; border-left: 1px solid #E2E0D9; }
+.s03-f b { display: block; white-space: nowrap; font-family: "Newsreader", serif; font-weight: 500; font-size: 96px; letter-spacing: -0.03em; line-height: 1; color: #B3261E; }
+.s03-f.k b { color: #1B1A1F; }
+.s03-f p { font-size: 27px; color: #36343B; margin-top: 18px; line-height: 1.35; }
+.s03-f small { display: block; font: 500 28px "JetBrains Mono"; color: #8A8791; margin-top: 12px; }
+#s03-agent { left: 640px; top: 560px; width: 1150px; font-size: 32px; }
+#s03-agent .hl { background: rgba(240,122,111,.2); color: #F07A6F; border-radius: 6px; padding: 0 8px; margin-left: -8px; }
+#s03-acap { position: absolute; left: 130px; top: 600px; width: 460px; font-size: 52px; }
+</style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-start="0" data-duration="18.26">
+
+    <span class="label" id="s03-label">The problem</span>
+    <div class="serif" id="s03-h">It's not if your key leaks. It's <em>when.</em></div>
+    <div id="s03-figs">
+      <div class="s03-f" id="s03-f1"><b>&lt;100 sec</b><p>A seed phrase pushed to GitHub, drained by bots</p><small>Decrypt</small></div>
+      <div class="s03-f" id="s03-f2"><b>~2 min</b><p>Leaked tokens used after going public</p><small>ThreatDown</small></div>
+      <div class="s03-f" id="s03-f3"><b>1 min</b><p>Fake cloud keys abused in a honeypot test</p><small>Comparitech</small></div>
+      <div class="s03-f k" id="s03-f4"><b>0</b><p>Tripwires for crypto keys, until now</p><small>our search, 27 Nov 2026</small></div>
+    </div>
+    <div class="serif" id="s03-acap">AI agents hold keys <em>exactly where bots look.</em></div>
+    <div class="term" id="s03-agent"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="ln" id="s03-a1"><span class="p">agent@server:~$</span> cat .env</div>
+      <div class="ln" id="s03-a2"><span class="hl">AGENT_PRIVATE_KEY=0x5b1e77c0a9…92af</span></div>
+      <div class="ln dim" id="s03-a3">RPC_URL=https://rpc1mainnet.qie.digital</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 18.26;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    show("#s03-label", 0.2); inn("#s03-h", 0.3);
+    ["#s03-f1","#s03-f2","#s03-f3","#s03-f4"].forEach((s, i) => inn(s, 1.4 + i * 0.85));
+    const A = 12.05;
+    tl.to("#s03-figs, #s03-h, #s03-label", { opacity: 0, filter: "blur(6px)", duration: 0.35, ease: "power3.in" }, A - 0.4);
+    inn("#s03-acap", A); inn("#s03-agent", A + 0.2);
+    ["#s03-a1","#s03-a2","#s03-a3"].forEach((s, i) => show(s, A + 0.6 + i * 0.45));
+
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

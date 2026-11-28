@@ -1,0 +1,64 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#s08-plate { right: 130px; top: 90px; width: 640px; padding: 14px; }
+#s08-plate .ph { width: 100%; height: 760px; overflow: hidden; border-radius: 6px; }
+#s08-plate img { width: 100%; height: 860px; object-fit: cover; display: block; }
+#s08-plate p { font-size: 28px; color: #8A8791; margin: 12px 4px 0; }
+#s08-label { position: absolute; left: 130px; top: 120px; }
+#s08-h { position: absolute; left: 130px; top: 170px; width: 1000px; font-size: 84px; }
+#s08-m { position: absolute; left: 130px; top: 520px; width: 1000px; border-top: 1px solid #1B1A1F; }
+.s08-r { display: grid; grid-template-columns: 270px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid #E2E0D9; font-size: 30px; align-items: center; opacity: .2; }
+.s08-k { display: flex; gap: 8px; }
+.s08-k i { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #CFCCC3; font: 600 28px "JetBrains Mono"; display: grid; place-items: center; font-style: normal; color: #6B6872; }
+.s08-k i.on { background: #1B1A1F; border-color: #1B1A1F; color: #F4F3EF; }
+</style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-start="0" data-duration="15.91">
+
+    <div class="card" id="s08-plate"><div class="ph"><img id="s08-img" src="assets/img/timelock.jpg" alt=""></div><p>Plate III — a bank-vault time lock.</p></div>
+    <span class="label" id="s08-label">Your funds</span>
+    <div class="serif" id="s08-h">A thief with your real key <em>still waits 24 hours.</em></div>
+    <div id="s08-m">
+      <div class="s08-r" id="s08-r1"><div class="s08-k"><i class="on">F</i><i>E</i><i>B</i></div><div><b class="red">Gets nothing.</b> The attempt locks the vault.</div></div>
+      <div class="s08-r" id="s08-r2"><div class="s08-k"><i class="on">F</i><i class="on">E</i><i>B</i></div><div><b class="red">Locked out.</b> Money can only go to your backup key.</div></div>
+      <div class="s08-r" id="s08-r3"><div class="s08-k"><i>F</i><i class="on">E</i><i>B</i></div><div><b>Waits 24 hours.</b> You cancel it.</div></div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 15.91;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    inn("#s08-plate", 0.15);
+    tl.fromTo("#s08-img", { y: 0 }, { y: -100, duration: D, ease: "power1.inOut" }, 0);
+    show("#s08-label", 0.3); inn("#s08-h", 0.4);
+    [["#s08-r1", 0.3], ["#s08-r2", 0.45], ["#s08-r3", 0.6]].forEach(([s, f]) => tl.fromTo(s, { opacity: 0.2 }, { opacity: 1, duration: 0.3 }, f * D));
+
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

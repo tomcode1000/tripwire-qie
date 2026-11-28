@@ -1,0 +1,62 @@
+<template>
+  <style>
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F3EF; color: #1B1A1F; font-family: "Inter", sans-serif; }
+.serif { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.serif em { font-style: italic; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.label { font: 500 28px "JetBrains Mono", monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #5F5C66; }
+.cap { position: absolute; left: 130px; bottom: 104px; right: 130px; }
+.cap .label { display: block; margin-bottom: 14px; }
+.cap .line { font-size: 64px; max-width: 1500px; }
+.card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
+.term .p { color: #8D87FF; }
+.term .ok { color: #4CC488; }
+.term .bad { color: #F07A6F; }
+.term .dim { color: #8A8791; }
+.ln { opacity: 0; white-space: pre; }
+.red { color: #B3261E; } .green { color: #17754A; } .indigo { color: #3D36C9; }
+.rule { height: 1px; background: #1B1A1F; }
+
+#s05-term { left: 130px; top: 110px; width: 1660px; font-size: 28px; line-height: 1.7; }
+#s05-shot { left: 980px; top: 420px; width: 820px; padding: 10px; }
+#s05-shot img { width: 100%; display: block; border-radius: 6px; }
+</style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080" data-start="0" data-duration="17.09">
+
+    <div class="term" id="s05-term"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="ln" id="s05-1"><span class="p">$</span> npx github:tomcode1000/tripwire-qie vault --backup 0xDA3C…a3AA --delay 24h</div>
+      <div class="ln ok" id="s05-2">  Vault 0x86D9eE5AC44951110eDB27Ed3e454ebA0b9C1557</div>
+      <div class="ln" id="s05-3"><span class="p">$</span> … bait --label "github:cli-demo/.env" --label "notes:cli-demo.txt"</div>
+      <div class="ln dim" id="s05-4">  0xA6f5…70F2  github:cli-demo/.env     0x6405…379a  notes:cli-demo.txt</div>
+      <div class="ln" id="s05-5"><span class="p">$</span> … arm --vault 0x86D9…1557</div>
+      <div class="ln ok" id="s05-6">  Trap 0x3eEf2ae30277763406aC73EAF6570f939E07324c is set with 2 fake key(s)</div>
+      <div class="ln" id="s05-7"><span class="p">$</span> … status --trap 0x3eEf…324c</div>
+      <div class="ln ok" id="s05-8">  trap can lock vault: yes · catches: 0 · vault open</div>
+    </div>
+    <div class="card" id="s05-shot"><img src="assets/shots/arm.png" alt=""></div>
+    <div class="cap"><span class="label" id="s05-l">Set your alarm</span><div class="serif line" id="s05-c">Four commands. <em>Or five clicks.</em></div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 17.09;
+    const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
+    const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
+
+    inn("#s05-term", 0.15);
+    const step = 10.6 / 8;
+    ["#s05-1","#s05-2","#s05-3","#s05-4","#s05-5","#s05-6","#s05-7","#s05-8"].forEach((s, i) => show(s, 0.5 + i * step));
+    tl.to("#s05-term", { opacity: 0.5, duration: 0.4 }, 12.65);
+    inn("#s05-shot", 12.65);
+    show("#s05-l", 13.33); inn("#s05-c", 13.67);
+
+    window.__timelines["s05"] = tl;
+  </script>
+</template>
