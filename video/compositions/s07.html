@@ -12,7 +12,7 @@
 .cap .label { display: block; margin-bottom: 14px; }
 .cap .line { font-size: 64px; max-width: 1500px; }
 .card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
-.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 28px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
 .term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
 .term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
 .term .p { color: #8D87FF; }
@@ -28,7 +28,7 @@
 #s07-term { left: 990px; top: 300px; width: 800px; font-size: 28px; }
 #s07-code { left: 130px; top: 780px; font-size: 30px; padding: 22px 34px; }
 </style>
-  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-start="0" data-duration="13.95">
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-start="0" data-duration="12.34">
 
     <div class="card" id="s07-shot"><img src="assets/shots/registry.png" alt=""></div>
     <div class="term" id="s07-term"><div class="bar"><i></i><i></i><i></i></div>
@@ -43,16 +43,18 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 13.95;
+    const D = 12.34;
     const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
     const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
     const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
 
     inn("#s07-shot", 0.15);
-    inn("#s07-term", 4.18);
-    ["#s07-1","#s07-2","#s07-3","#s07-4"].forEach((s, i) => show(s, 4.18 + 0.4 + i * 0.4));
-    inn("#s07-code", 8.65); show("#s07-c", 8.65 + 0.3);
+    tl.fromTo("#s07-shot img", { x: 0, y: 0 }, { x: -60, y: -40, duration: D, ease: "power1.inOut" }, 0);
+    inn("#s07-term", 3.7);
+    ["#s07-1","#s07-2","#s07-3","#s07-4"].forEach((s, i) => show(s, 3.7 + 0.4 + i * 0.4));
+    inn("#s07-code", 7.65); show("#s07-c", 7.65 + 0.3);
 
+    if (true) tl.to('#root > [id^="s07-"], #root > .cap', { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, D - 0.34);
     window.__timelines["s07"] = tl;
   </script>
 </template>

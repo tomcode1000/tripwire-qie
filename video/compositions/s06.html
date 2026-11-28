@@ -12,7 +12,7 @@
 .cap .label { display: block; margin-bottom: 14px; }
 .cap .line { font-size: 64px; max-width: 1500px; }
 .card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
-.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 28px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
 .term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
 .term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
 .term .p { color: #8D87FF; }
@@ -30,7 +30,7 @@
 #s06-case .title { padding: 24px 30px; border-bottom: 1px solid #E2E0D9; font-size: 52px; }
 #s06-case .rows { padding: 20px 30px 26px; }
 .s06-r { display: grid; grid-template-columns: 110px 34px 1fr; align-items: center; font-size: 32px; padding: 10px 0; opacity: .18; }
-.s06-r .tm { font: 500 26px "JetBrains Mono"; color: #36343B; }
+.s06-r .tm { font: 500 28px "JetBrains Mono"; color: #36343B; }
 .s06-r .dot { width: 16px; height: 16px; border-radius: 50%; background: #8A8791; }
 .s06-r.bad .dot { background: #B3261E; } .s06-r.good .dot { background: #17754A; }
 #s06-ex { left: 160px; top: 90px; width: 1600px; height: 900px; overflow: hidden; padding: 0; border: 0; opacity: 0; }
@@ -44,7 +44,7 @@
 #s06-w .sw { font-family: "Newsreader", serif; font-weight: 500; font-size: 240px; letter-spacing: -0.04em; line-height: 1; }
 #s06-w p { font-size: 40px; color: #36343B; margin-top: 20px; }
 </style>
-  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-start="0" data-duration="25.57">
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-start="0" data-duration="19.41">
 
     <div class="card" id="s06-case"><div class="wire" id="s06-wire"></div>
       <div class="top"><span>INCIDENT TW-0001 · QIE TESTNET</span><span class="tag">TRIPPED</span></div>
@@ -62,7 +62,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 25.57;
+    const D = 19.41;
     const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
     const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
     const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
@@ -70,17 +70,19 @@
     inn("#s06-case", 0.15);
     tl.fromTo("#s06-wire", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.35);
     [["#s06-r1", 0.16], ["#s06-r2", 0.24], ["#s06-r3", 0.33]].forEach(([s, f]) => tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.25 }, f * D));
-    const B = 10.74;
+    const B = 9.12;
     out("#s06-case", B - 0.3);
     tl.fromTo("#s06-ex", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, B);
-    tl.fromTo("#s06-exhl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B + 1.0);
-    const C = 15.34;
+    tl.fromTo("#s06-ex img, #s06-exhl", { scale: 1, x: 0, y: 0 }, { scale: 1.45, x: 260, y: 40, duration: 2.4, ease: "power2.inOut", transformOrigin: "0% 0%" }, B + 0.5);
+    tl.fromTo("#s06-exhl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B + 1.6);
+    const C = 11.65;
     out("#s06-ex", C - 0.3);
     inn("#s06-lock", C);
-    const W = 20.46;
+    const W = 15.53;
     out("#s06-lock", W - 0.3);
     inn("#s06-w", W);
 
+    if (true) tl.to('#root > [id^="s06-"], #root > .cap', { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, D - 0.34);
     window.__timelines["s06"] = tl;
   </script>
 </template>

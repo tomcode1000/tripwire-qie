@@ -20,19 +20,32 @@ const VOICE = process.env.FISH_VOICE_ID || ""; // optional reference_id of a Fis
 (async () => {
   for (const { id, text } of lines) {
     if (only.length && !only.includes(id)) continue;
+    const existing = path.join(outDir, `${id}.mp3`);
+    if (!only.length && fs.existsSync(existing) && durations[id]) { console.log(`${id}  ${durations[id]} s (kept)`); continue; }
     const body = { text, format: "mp3", mp3_bitrate: 128, normalize: true, latency: "normal" };
     if (VOICE) body.reference_id = VOICE;
-    const res = await fetch("https://api.fish.audio/v1/tts", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "content-type": "application/json", model: "s1" },
-      body: JSON.stringify(body),
-    });
+    let res;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        res = await fetch("https://api.fish.audio/v1/tts", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${key}`, "content-type": "application/json", model: "s1" },
+          body: JSON.stringify(body),
+        });
+        if (res.status >= 500 && attempt < 4) throw new Error(`status ${res.status}`);
+        break;
+      } catch (e) {
+        if (attempt >= 4) throw e;
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+      }
+    }
     if (!res.ok) throw new Error(`${id}: Fish Audio ${res.status} ${await res.text()}`);
     const file = path.join(outDir, `${id}.mp3`);
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     const d = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString());
     durations[id] = Math.round(d * 100) / 100;
     console.log(`${id}  ${durations[id]} s`);
+    fs.writeFileSync(durFile, JSON.stringify(durations, null, 2) + "\n");
   }
   fs.writeFileSync(durFile, JSON.stringify(durations, null, 2) + "\n");
 })().catch((e) => {

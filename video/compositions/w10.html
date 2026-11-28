@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #w10-line { position: absolute; left: -2%; width: 104%; top: 54%; height: 3px; background: #1B1A1F; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="w10" data-width="1920" data-height="1080" data-start="0" data-duration="0.8" data-layout-allow-overflow>
+    <div id="w10-line"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#w10-line", { scaleX: 0, rotation: -2.5, opacity: 1 }, { scaleX: 1, duration: 0.34, ease: "power3.in" }, 0);
+    tl.to("#w10-line", { scaleY: 0.2, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.4);
+    window.__timelines["w10"] = tl;
+  </script>
+</template>

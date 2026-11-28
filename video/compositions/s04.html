@@ -12,7 +12,7 @@
 .cap .label { display: block; margin-bottom: 14px; }
 .cap .line { font-size: 64px; max-width: 1500px; }
 .card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
-.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 28px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
 .term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
 .term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
 .term .p { color: #8D87FF; }
@@ -33,7 +33,7 @@
 #s04-bait { left: 1030px; top: 430px; width: 760px; font-size: 28px; }
 #s04-tag { position: absolute; right: 26px; top: 26px; font: 600 28px "Inter"; background: #1B1A1F; color: #F4F3EF; border-radius: 999px; padding: 8px 16px; }
 </style>
-  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-start="0" data-duration="19.05">
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-start="0" data-duration="14.17">
 
     <div class="card" id="s04-plate"><img src="assets/img/leak.jpg" alt=""><p>Plate II — every fake key carries the place you hid it.</p></div>
     <div class="card" id="s04-scam"><div class="who">SCAM DM</div><div class="msg">"Free wallet with $500 inside. Here's the seed phrase."</div><div id="s04-strike"></div></div>
@@ -48,19 +48,20 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 19.05;
+    const D = 14.17;
     const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
     const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
     const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
 
     inn("#s04-plate", 0.2); inn("#s04-scam", 0.7);
-    tl.fromTo("#s04-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 4.57);
-    tl.to("#s04-scam", { opacity: 0.45, duration: 0.4 }, 5.33);
-    inn("#s04-bait", 6.48);
-    ["#s04-b1","#s04-b2","#s04-b3"].forEach((s, i) => show(s, 6.48 + 0.4 + i * 0.3));
-    inn("#s04-tag", 9.91, { duration: 0.4 });
-    show("#s04-l", 13.34); inn("#s04-c", 13.72);
+    tl.fromTo("#s04-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 3.4);
+    tl.to("#s04-scam", { opacity: 0.45, duration: 0.4 }, 3.97);
+    inn("#s04-bait", 4.82);
+    ["#s04-b1","#s04-b2","#s04-b3"].forEach((s, i) => show(s, 4.82 + 0.4 + i * 0.3));
+    inn("#s04-tag", 7.37, { duration: 0.4 });
+    show("#s04-l", 9.92); inn("#s04-c", 10.2);
 
+    if (true) tl.to('#root > [id^="s04-"], #root > .cap', { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, D - 0.34);
     window.__timelines["s04"] = tl;
   </script>
 </template>

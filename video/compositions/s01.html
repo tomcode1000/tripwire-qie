@@ -12,7 +12,7 @@
 .cap .label { display: block; margin-bottom: 14px; }
 .cap .line { font-size: 64px; max-width: 1500px; }
 .card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
-.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 28px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
 .term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
 .term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
 .term .p { color: #8D87FF; }
@@ -33,7 +33,7 @@
 #s01-row { left: 130px; right: 150px; bottom: 120px; background: #1A1418; border: 1px solid #5B2420; padding: 30px 38px; display: flex; justify-content: space-between; align-items: center; font: 500 30px "JetBrains Mono"; color: #F07A6F; border-radius: 14px; }
 #s01-row b { font-family: "Newsreader", serif; font-size: 56px; font-weight: 500; letter-spacing: -0.02em; }
 </style>
-  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-start="0" data-duration="13.12">
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-start="0" data-duration="9.45">
 
     <div id="s01-tag">Reenactment · based on a real case</div>
     <div class="term" id="s01-term"><div class="bar"><i></i><i></i><i></i></div>
@@ -50,7 +50,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 13.12;
+    const D = 9.45;
     const inn = (sel, at, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", ...extra }, at);
     const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
     const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
@@ -60,11 +60,12 @@
     tl.fromTo("#s01-key", { backgroundColor: "rgba(240,122,111,0)" }, { backgroundColor: "rgba(240,122,111,.22)", duration: 0.3 }, 1.8);
     inn("#s01-timer", 3.0);
     const c = { v: 0 };
-    tl.fromTo(c, { v: 0 }, { v: 98, duration: 4.930000000000001, ease: "power1.in", onUpdate: () => {
+    tl.fromTo(c, { v: 0 }, { v: 98, duration: 2.66, ease: "power1.in", onUpdate: () => {
       const s = Math.round(c.v); document.querySelector("#s01-clock").textContent = "0" + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); } }, 3.2);
-    inn("#s01-row", 8.4, { duration: 0.45 });
-    tl.fromTo("#s01-term", { opacity: 1 }, { opacity: 0.35, duration: 0.4 }, 8.4);
+    inn("#s01-row", 6.05, { duration: 0.45 });
+    tl.fromTo("#s01-term", { opacity: 1 }, { opacity: 0.35, duration: 0.4 }, 6.05);
 
+    if (true) tl.to('#root > [id^="s01-"], #root > .cap', { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, D - 0.34);
     window.__timelines["s01"] = tl;
   </script>
 </template>

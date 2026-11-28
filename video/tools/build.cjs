@@ -30,7 +30,7 @@ const BASE = `
 .cap .label { display: block; margin-bottom: 14px; }
 .cap .line { font-size: 64px; max-width: 1500px; }
 .card { position: absolute; background: #fff; border: 1px solid #E2E0D9; border-radius: 14px; }
-.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 27px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+.term { position: absolute; background: #141318; color: #E9E7EE; border-radius: 14px; font: 500 28px/1.75 "JetBrains Mono", monospace; padding: 30px 38px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
 .term .bar { display: flex; gap: 10px; margin: -8px 0 18px; }
 .term .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3B3A42; display: block; }
 .term .p { color: #8D87FF; }
@@ -54,6 +54,7 @@ ${html}
     const show = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
     const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, at);
 ${js}
+    if (${id !== "s11"}) tl.to('#root > [id^="${id}-"], #root > .cap', { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, D - 0.34);
     window.__timelines["${id}"] = tl;
   </script>
 </template>
@@ -108,19 +109,24 @@ S.s02 = (d) =>
 #s02-sub { position: absolute; left: 136px; top: 500px; font-size: 64px; color: #36343B; }
 #s02-sub em { color: #1B1A1F; }
 #s02-parts { position: absolute; left: 136px; top: 660px; display: flex; gap: 56px; }
+#s02-parts { align-items: center; gap: 0; }
 #s02-parts div { font: 500 34px "JetBrains Mono"; letter-spacing: .1em; padding-bottom: 14px; border-bottom: 2px solid #1B1A1F; opacity: 0; }
+#s02-parts i { display: block; width: 90px; height: 2px; margin: 0 22px; background: #3D36C9; transform-origin: left center; transform: scaleX(0); }
 #s02-parts span { color: #3D36C9; margin-right: 14px; }
 `, `
     <div id="s02-wrap"><img id="s02-img" src="assets/img/hero-light.jpg" alt=""></div>
     <div id="s02-fade"></div>
     <div class="serif" id="s02-name">Tripwire</div>
     <div class="serif" id="s02-sub">The theft-alarm layer <em>for QIE.</em></div>
-    <div id="s02-parts"><div id="s02-p1"><span>1</span>DETECT</div><div id="s02-p2"><span>2</span>RESPOND</div><div id="s02-p3"><span>3</span>SHARE</div></div>
+    <div id="s02-parts"><div id="s02-p1"><span>1</span>DETECT</div><i id="s02-a1"></i><div id="s02-p2"><span>2</span>RESPOND</div><i id="s02-a2"></i><div id="s02-p3"><span>3</span>SHARE</div></div>
 `, `
     tl.fromTo("#s02-wrap", { scale: 1.08 }, { scale: 1.0, duration: D, ease: "power2.out" }, 0);
     tl.fromTo("#s02-name span, #s02-name", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.25);
     inn("#s02-sub", 1.1);
-    ["#s02-p1","#s02-p2","#s02-p3"].forEach((s, i) => inn(s, ${t("s02", 0.42)} + i * 0.9));
+    const P = ${t("s02", 0.42)};
+    ["#s02-p1","#s02-p2","#s02-p3"].forEach((s, i) => inn(s, P + i * 0.9));
+    tl.fromTo("#s02-a1", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, P + 0.45);
+    tl.fromTo("#s02-a2", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, P + 1.35);
 `);
 
 // 03 · stakes ------------------------------------------------------------------
@@ -133,7 +139,7 @@ S.s03 = (d) =>
 .s03-f + .s03-f { padding-left: 30px; border-left: 1px solid #E2E0D9; }
 .s03-f b { display: block; white-space: nowrap; font-family: "Newsreader", serif; font-weight: 500; font-size: 96px; letter-spacing: -0.03em; line-height: 1; color: #B3261E; }
 .s03-f.k b { color: #1B1A1F; }
-.s03-f p { font-size: 27px; color: #36343B; margin-top: 18px; line-height: 1.35; }
+.s03-f p { font-size: 28px; color: #36343B; margin-top: 18px; line-height: 1.35; }
 .s03-f small { display: block; font: 500 28px "JetBrains Mono"; color: #8A8791; margin-top: 12px; }
 #s03-agent { left: 640px; top: 560px; width: 1150px; font-size: 32px; }
 #s03-agent .hl { background: rgba(240,122,111,.2); color: #F07A6F; border-radius: 6px; padding: 0 8px; margin-left: -8px; }
@@ -141,7 +147,7 @@ S.s03 = (d) =>
 `, `
     <span class="label" id="s03-label">The problem</span>
     <div class="serif" id="s03-h">It's not if your key leaks. It's <em>when.</em></div>
-    <div id="s03-figs">
+    <div id="s03-figs" data-hold>
       <div class="s03-f" id="s03-f1"><b>&lt;100 sec</b><p>A seed phrase pushed to GitHub, drained by bots</p><small>Decrypt</small></div>
       <div class="s03-f" id="s03-f2"><b>~2 min</b><p>Leaked tokens used after going public</p><small>ThreatDown</small></div>
       <div class="s03-f" id="s03-f3"><b>1 min</b><p>Fake cloud keys abused in a honeypot test</p><small>Comparitech</small></div>
@@ -232,7 +238,7 @@ S.s06 = (d) =>
 #s06-case .title { padding: 24px 30px; border-bottom: 1px solid #E2E0D9; font-size: 52px; }
 #s06-case .rows { padding: 20px 30px 26px; }
 .s06-r { display: grid; grid-template-columns: 110px 34px 1fr; align-items: center; font-size: 32px; padding: 10px 0; opacity: .18; }
-.s06-r .tm { font: 500 26px "JetBrains Mono"; color: #36343B; }
+.s06-r .tm { font: 500 28px "JetBrains Mono"; color: #36343B; }
 .s06-r .dot { width: 16px; height: 16px; border-radius: 50%; background: #8A8791; }
 .s06-r.bad .dot { background: #B3261E; } .s06-r.good .dot { background: #17754A; }
 #s06-ex { left: 160px; top: 90px; width: 1600px; height: 900px; overflow: hidden; padding: 0; border: 0; opacity: 0; }
@@ -262,10 +268,11 @@ S.s06 = (d) =>
     inn("#s06-case", 0.15);
     tl.fromTo("#s06-wire", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.35);
     [["#s06-r1", 0.16], ["#s06-r2", 0.24], ["#s06-r3", 0.33]].forEach(([s, f]) => tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.25 }, f * D));
-    const B = ${t("s06", 0.42)};
+    const B = ${t("s06", 0.47)};
     out("#s06-case", B - 0.3);
     tl.fromTo("#s06-ex", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, B);
-    tl.fromTo("#s06-exhl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B + 1.0);
+    tl.fromTo("#s06-ex img, #s06-exhl", { scale: 1, x: 0, y: 0 }, { scale: 1.45, x: 260, y: 40, duration: 2.4, ease: "power2.inOut", transformOrigin: "0% 0%" }, B + 0.5);
+    tl.fromTo("#s06-exhl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B + 1.6);
     const C = ${t("s06", 0.6)};
     out("#s06-ex", C - 0.3);
     inn("#s06-lock", C);
@@ -293,6 +300,7 @@ S.s07 = (d) =>
     <div class="cap" style="bottom:70px;display:none"></div>
 `, `
     inn("#s07-shot", 0.15);
+    tl.fromTo("#s07-shot img", { x: 0, y: 0 }, { x: -60, y: -40, duration: D, ease: "power1.inOut" }, 0);
     inn("#s07-term", ${t("s07", 0.3)});
     ["#s07-1","#s07-2","#s07-3","#s07-4"].forEach((s, i) => show(s, ${t("s07", 0.3)} + 0.4 + i * 0.4));
     inn("#s07-code", ${t("s07", 0.62)}); show("#s07-c", ${t("s07", 0.62)} + 0.3);
@@ -338,14 +346,16 @@ S.s09 = (d) =>
 #s09-big > div + div { padding-left: 40px; border-left: 1px solid #E2E0D9; }
 #s09-big b { display: block; font-family: "Newsreader", serif; font-weight: 500; font-size: 230px; letter-spacing: -0.04em; line-height: .95; }
 #s09-big p { font-size: 32px; color: #36343B; margin-top: 10px; }
+.s09-bar { height: 22px; margin-top: 26px; border-radius: 3px; transform-origin: left center; transform: scaleX(0); }
+#s09-ab { width: 100%; background: #B3261E; } #s09-bb { width: 3.4%; background: #17754A; }
 #s09-small { position: absolute; left: 130px; right: 130px; bottom: 110px; display: flex; gap: 80px; font-size: 32px; }
 #s09-small b { font-family: "Newsreader", serif; font-weight: 500; font-size: 64px; margin-right: 14px; }
 `, `
     <span class="label" id="s09-label">Proof</span>
     <div class="serif" id="s09-h">We robbed ourselves <em>50 times.</em></div>
     <div id="s09-big">
-      <div id="s09-a"><b class="red" id="s09-an">0</b><p>QIE stolen from normal wallets</p></div>
-      <div id="s09-b"><b class="green" id="s09-bn">0</b><p>QIE stolen with Tripwire</p></div>
+      <div id="s09-a"><b class="red" id="s09-an">0</b><p>QIE stolen from normal wallets</p><div class="s09-bar" id="s09-ab"></div></div>
+      <div id="s09-b"><b class="green" id="s09-bn">0</b><p>QIE stolen with Tripwire</p><div class="s09-bar" id="s09-bb"></div></div>
     </div>
     <div id="s09-small">
       <div id="s09-s1"><b>39/39</b>attacks on the bait caught</div>
@@ -359,6 +369,8 @@ S.s09 = (d) =>
     tl.fromTo(a, { v: 0 }, { v: 400, duration: 1.1, ease: "expo.out", onUpdate: () => { document.querySelector("#s09-an").textContent = Math.round(a.v); } }, ${t("s09", 0.18)});
     inn("#s09-b", ${t("s09", 0.33)});
     tl.fromTo(b, { v: 0 }, { v: 13.5, duration: 1.1, ease: "expo.out", onUpdate: () => { document.querySelector("#s09-bn").textContent = b.v.toFixed(1); } }, ${t("s09", 0.33)});
+    tl.fromTo("#s09-ab", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, ${t("s09", 0.18)} + 0.2);
+    tl.fromTo("#s09-bb", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, ${t("s09", 0.33)} + 0.2);
     ["#s09-s1","#s09-s2","#s09-s3"].forEach((s, i) => inn(s, ${t("s09", 0.5)} + i * ${Math.round(t("s09", 0.13) * 100) / 100}));
 `);
 
@@ -376,7 +388,7 @@ S.s10 = (d) =>
     <span class="label" id="s10-label">Why QIE</span>
     <div class="serif" id="s10-a">A transaction: <span>$0.000004.</span></div>
     <div class="serif" id="s10-b">The whole layer: <span>0.0042 QIE.</span></div>
-    <div id="s10-lim"><b>What Tripwire won't do</b><p>Catch a thief who never touches the bait. The 24-hour wait on big withdrawals is what protects you then.</p></div>
+    <div id="s10-lim" data-hold><b>What Tripwire won't do</b><p>Catch a thief who never touches the bait. The 24-hour wait on big withdrawals is what protects you then.</p></div>
 `, `
     show("#s10-label", 0.2); inn("#s10-a", 0.3); inn("#s10-b", ${t("s10", 0.2)});
     inn("#s10-lim", ${t("s10", 0.5)});
@@ -415,6 +427,30 @@ for (const s of scenes) {
   at = Math.round((at + s.dur) * 100) / 100;
 }
 const total = at;
+// The tripwire as the transition: a taut line snaps across the frame at chosen seams.
+const WIRES = { s02: "#1B1A1F", s03: "#1B1A1F", s06: "#B3261E", s08: "#1B1A1F", s10: "#1B1A1F", s11: "#EFEDF3" };
+const overlays = [];
+for (const s of scenes) {
+  if (!WIRES[s.id]) continue;
+  const id = "w" + s.id.slice(1), dur = 0.8, st = Math.max(0, s.start - 0.36);
+  fs.writeFileSync(path.join(root, "compositions", id + ".html"), `<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #${id}-line { position: absolute; left: -2%; width: 104%; top: 54%; height: 3px; background: ${WIRES[s.id]}; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="${id}" data-width="1920" data-height="1080" data-start="0" data-duration="${dur}" data-layout-allow-overflow>
+    <div id="${id}-line"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#${id}-line", { scaleX: 0, rotation: -2.5, opacity: 1 }, { scaleX: 1, duration: 0.34, ease: "power3.in" }, 0);
+    tl.to("#${id}-line", { scaleY: 0.2, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.4);
+    window.__timelines["${id}"] = tl;
+  </script>
+</template>
+`);
+  overlays.push(`      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${st.toFixed(2)}" data-duration="${dur}" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>`);
+}
 const index = `<!doctype html>
 <html lang="en">
   <head>
@@ -430,6 +466,7 @@ const index = `<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1920" data-height="1080">
 ${hosts.join("\n")}
+${overlays.join("\n")}
 ${audio.join("\n")}
       <audio id="music" class="clip" src="assets/music/TheComplex.mp3" data-start="0" data-duration="${total}" data-track-index="2" data-volume="0.13" data-fade-in="1.5" data-fade-out="3"></audio>
     </div>
