@@ -109,6 +109,11 @@ Deploying to QIE (chain 1990) uses about 3.75M gas, roughly 0.0042 QIE.
 - Bait wallets are tools, not users. We do not count them as traction.
 - Flags only come from on-chain trips, so an innocent address cannot be flagged by someone else's claim.
 
+## Credits
+
+- Demo video music: "The Complex" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.
+- Photographs on the site and in the video were generated with Google Flow (Nano Banana 2.1) for this project.
+
 ## License
 
 MIT
